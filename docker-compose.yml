@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=sentiment
+      - POSTGRES_PASSWORD=sentiment
+      - POSTGRES_DB=sentiment
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  api:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://sentiment:sentiment@db:5432/sentiment
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  ui:
+    build: ./frontend
+    depends_on:
+      - api
+    environment:
+      - VITE_API_BASE=http://localhost:8000
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

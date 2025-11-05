@@ -1,0 +1,16 @@
+text,label
+"I love this product, it works perfectly!",positive
+"This is the best purchase I've made.",positive
+"Fantastic service and friendly staff.",positive
+"Absolutely wonderful experience with this app.",positive
+"The features exceeded my expectations.",positive
+"I hate this, it's terrible.",negative
+"The product broke after one use.",negative
+"Customer service was rude.",negative
+"Very disappointing quality.",negative
+"Would not recommend this to anyone.",negative
+"It's okay, nothing special.",neutral
+"This was neither good nor bad.",neutral
+"It's average, works as intended.",neutral
+"Not impressed, not disappointed.",neutral
+"Meh, it's just fine.",neutral
